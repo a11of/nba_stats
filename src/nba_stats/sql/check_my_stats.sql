@@ -207,3 +207,26 @@ CREATE TABLE IF NOT EXISTS `team_awards_comm_cup` (
     ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- 11. game_schedule（SeasonGames 结果集）
+-- 日期时间字段存 DATETIME；game_date_time_beijing 为东八区（UTC+8）时间，由 gameDateTimeUTC 转换。
+CREATE TABLE IF NOT EXISTS `game_schedule` (
+  `league_id` VARCHAR(10) DEFAULT NULL,
+  `season_year` VARCHAR(10) NOT NULL,
+  `game_id` VARCHAR(20) NOT NULL,
+  `game_date_est` DATETIME DEFAULT NULL,
+  `game_time_est` DATETIME DEFAULT NULL,
+  `game_date_time_est` DATETIME DEFAULT NULL,
+  `game_date_utc` DATETIME DEFAULT NULL,
+  `game_time_utc` DATETIME DEFAULT NULL,
+  `game_date_time_utc` DATETIME DEFAULT NULL,
+  `away_team_time` DATETIME DEFAULT NULL,
+  `home_team_time` DATETIME DEFAULT NULL,
+  `game_date_time_beijing` DATETIME DEFAULT NULL,
+  `week_number` INT DEFAULT NULL,
+  `home_team_id` BIGINT UNSIGNED DEFAULT NULL,
+  `away_team_id` BIGINT UNSIGNED DEFAULT NULL,
+  PRIMARY KEY (`game_id`),
+  KEY `idx_game_schedule_home_team_id` (`home_team_id`),
+  KEY `idx_game_schedule_away_team_id` (`away_team_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
