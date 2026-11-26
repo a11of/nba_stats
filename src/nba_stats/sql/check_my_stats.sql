@@ -168,6 +168,7 @@ CREATE TABLE IF NOT EXISTS `team_awards_championships` (
 
 -- 8. team_hof
 CREATE TABLE IF NOT EXISTS `team_hof` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   `team_id` BIGINT UNSIGNED NOT NULL,
   `player_id` BIGINT UNSIGNED DEFAULT NULL,
   `player` VARCHAR(100) DEFAULT NULL,
@@ -175,6 +176,7 @@ CREATE TABLE IF NOT EXISTS `team_hof` (
   `jersey` VARCHAR(10) DEFAULT NULL,
   `seasons_with_team` VARCHAR(100) DEFAULT NULL,
   `year` SMALLINT DEFAULT NULL,
+  PRIMARY KEY (`id`),
   KEY `idx_team_id` (`team_id`),
   CONSTRAINT `fk_team_hof_team_background`
     FOREIGN KEY (`team_id`) REFERENCES `team_background` (`team_id`)
@@ -183,6 +185,7 @@ CREATE TABLE IF NOT EXISTS `team_hof` (
 
 -- 9. team_retired
 CREATE TABLE IF NOT EXISTS `team_retired` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   `team_id` BIGINT UNSIGNED NOT NULL,
   `player_id` BIGINT UNSIGNED DEFAULT NULL,
   `player` VARCHAR(100) DEFAULT NULL,
@@ -190,6 +193,7 @@ CREATE TABLE IF NOT EXISTS `team_retired` (
   `jersey` VARCHAR(10) DEFAULT NULL,
   `seasons_with_team` VARCHAR(100) DEFAULT NULL,
   `year` SMALLINT DEFAULT NULL,
+  PRIMARY KEY (`id`),
   KEY `idx_team_id` (`team_id`),
   CONSTRAINT `fk_team_retired_team_background`
     FOREIGN KEY (`team_id`) REFERENCES `team_background` (`team_id`)
@@ -206,7 +210,6 @@ CREATE TABLE IF NOT EXISTS `team_awards_comm_cup` (
     FOREIGN KEY (`team_id`) REFERENCES `team_background` (`team_id`)
     ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
 -- 11. game_schedule（SeasonGames 结果集）
 -- 日期时间字段存 DATETIME；game_date_time_beijing 为东八区（UTC+8）时间，由 gameDateTimeUTC 转换。
 CREATE TABLE IF NOT EXISTS `game_schedule` (
