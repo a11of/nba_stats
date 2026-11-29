@@ -38,11 +38,9 @@ CREATE TABLE IF NOT EXISTS `player` (
   `to_year` SMALLINT UNSIGNED DEFAULT NULL,
   `stats_timeframe` VARCHAR(20) DEFAULT NULL,
   `supplemental_status` TINYINT(1) DEFAULT NULL,
+  `birthdate` DATE DEFAULT NULL,
   PRIMARY KEY (`person_id`),
-  KEY `idx_player_index_team_id` (`team_id`),
-  CONSTRAINT `fk_player_index_team_background`
-    FOREIGN KEY (`team_id`) REFERENCES `team_background` (`team_id`)
-    ON UPDATE CASCADE ON DELETE SET NULL
+  KEY `idx_player_index_team_id` (`team_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- 3. player_awards
