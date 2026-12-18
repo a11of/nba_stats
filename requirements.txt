@@ -1,2 +1,4 @@
 nba_api
 pandas
+pymysql
+requests

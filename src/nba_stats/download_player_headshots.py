@@ -54,6 +54,7 @@ def _fetch_person_ids() -> list[int]:
 
 def main() -> int:
     person_ids = _fetch_person_ids()
+    # 76125
     print(f"total players: {len(person_ids)}")
 
     SAVE_DIR.mkdir(parents=True, exist_ok=True)
